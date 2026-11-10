@@ -33,7 +33,8 @@ def main():
     sc.add_argument("--out", required=True)
 
     sy = sub.add_parser("sync")
-    sy.add_argument("--in", dest="src", required=True)
+    sy.add_argument("--model", required=True, help="Path to the .joblib model")
+    sy.add_argument("--hours", type=int, default=2, help="Score jobs captured in the last N hours (default: 2)")
     sy.add_argument("--db", default=os.environ.get("DATABASE_URL", ""))
 
     args = p.parse_args()
@@ -49,10 +50,10 @@ def main():
     elif args.cmd == "score":
         model.score(args.model, args.src, args.out)
     elif args.cmd == "sync":
-        from pipeline.sync import sync
+        from pipeline.sync import score_and_sync_recent
         if not args.db:
-            p.error("no DB URL: set DATABASE_URL in .env or pass --db")
-        sync(args.src, args.db)
+            p.error("No DB URL: set DATABASE_URL in .env or pass --db")
+        score_and_sync_recent(args.db, args.model, args.hours)
 
 if __name__ == "__main__":
     main()
