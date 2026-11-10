@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.env.local
+*.env
+
+# Data exports
+data/
+*.csv
+*.parquet
+*.json
+*.sqlite
+*.db
+
+# Model artifacts
+models/
+*.joblib
+*.pkl
+*.pickle
+
+# Logs and reports
+logs/
+reports/
+*.log
+
+# IDE
+.vscode/
+.idea/
